@@ -95,7 +95,7 @@ export default function ThemeComparePage() {
   const [activeTheme, setActiveTheme] = useState<"original" | "ocean" | "forest" | "rose">("original")
 
   return (
-    <div className={`min-h-screen transition-colors duration-300 ${activeTheme !== "original" ? activeTheme : ""}`}>
+    <div className={`min-h-screen transition-colors duration-300 ${activeTheme === "original" ? "dark" : activeTheme}`}>
       <style jsx global>{`
         /* Ocean Dark Theme - Cool blues and cyans */
         .ocean {
@@ -185,14 +185,13 @@ export default function ThemeComparePage() {
       <div className="bg-background text-foreground min-h-screen">
         {/* Header */}
         <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-          <div className="container mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="container mx-auto px-6 py-4 flex flex-wrap items-center justify-between gap-2">
             <h1 className="text-xl font-bold">Theme Comparison</h1>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <Button
                 variant={activeTheme === "original" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveTheme("original")}
-                className="bg-transparent"
               >
                 <Sun className="h-4 w-4 mr-2" />
                 Original
@@ -201,7 +200,6 @@ export default function ThemeComparePage() {
                 variant={activeTheme === "ocean" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveTheme("ocean")}
-                className="bg-transparent"
               >
                 <Moon className="h-4 w-4 mr-2" />
                 Ocean
@@ -210,7 +208,6 @@ export default function ThemeComparePage() {
                 variant={activeTheme === "forest" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveTheme("forest")}
-                className="bg-transparent"
               >
                 <Moon className="h-4 w-4 mr-2" />
                 Forest
@@ -219,7 +216,6 @@ export default function ThemeComparePage() {
                 variant={activeTheme === "rose" ? "default" : "outline"}
                 size="sm"
                 onClick={() => setActiveTheme("rose")}
-                className="bg-transparent"
               >
                 <Moon className="h-4 w-4 mr-2" />
                 Rose
@@ -620,7 +616,7 @@ export default function ThemeComparePage() {
           {/* Charts */}
           <section>
             <h3 className="text-2xl font-semibold mb-6">Charts</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               <Card>
                 <CardHeader>
                   <CardTitle>Bar Chart</CardTitle>
@@ -634,7 +630,7 @@ export default function ThemeComparePage() {
                         color: "var(--chart-1)",
                       },
                     }}
-                    className="h-[200px]"
+                    className="h-[200px] w-full"
                   >
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={barChartData}>
@@ -666,7 +662,7 @@ export default function ThemeComparePage() {
                         color: "var(--chart-2)",
                       },
                     }}
-                    className="h-[200px]"
+                    className="h-[200px] w-full"
                   >
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={lineChartData}>
@@ -695,7 +691,7 @@ export default function ThemeComparePage() {
                       firefox: { label: "Firefox", color: "var(--chart-3)" },
                       edge: { label: "Edge", color: "var(--chart-4)" },
                     }}
-                    className="h-[200px]"
+                    className="h-[200px] w-full"
                   >
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>

@@ -171,7 +171,7 @@ export function ChartShowcase() {
         </CardContent>
       </Card>
 
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Line Chart */}
         <Card>
           <CardHeader>
@@ -231,7 +231,7 @@ export function ChartShowcase() {
         </Card>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {/* Pie Chart */}
         <Card>
           <CardHeader>
@@ -309,6 +309,7 @@ export function ChartShowcase() {
                 startAngle={180}
                 endAngle={0}
               >
+                <PolarAngleAxis type="number" domain={[0, 100]} tick={false} axisLine={false} />
                 <RadialBar
                   background
                   dataKey="value"

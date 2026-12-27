@@ -168,7 +168,7 @@ export function FormShowcase() {
             <CardDescription>A complete form with multiple input types</CardDescription>
           </CardHeader>
           <CardContent>
-            <form className="grid gap-4 md:grid-cols-2">
+            <form className="grid gap-4 md:grid-cols-2" onSubmit={(e) => e.preventDefault()}>
               <div className="space-y-2">
                 <Label htmlFor="firstName">First Name</Label>
                 <Input id="firstName" placeholder="John" />
