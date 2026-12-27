@@ -11,7 +11,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu"
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetClose, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
 import { Separator } from "@/components/ui/separator"
 
 interface NavbarProps {
@@ -105,13 +105,14 @@ export function Navbar({ activeSection, setActiveSection }: NavbarProps) {
                   <h4 className="font-medium text-sm text-muted-foreground">Components</h4>
                   <Separator />
                   {components.map((component) => (
-                    <a
-                      key={component.name}
-                      href={component.href}
-                      className="block py-2 px-2 rounded-md text-sm hover:bg-accent transition-colors"
-                    >
-                      {component.name}
-                    </a>
+                    <SheetClose key={component.name} asChild>
+                      <a
+                        href={component.href}
+                        className="block py-2 px-2 rounded-md text-sm hover:bg-accent transition-colors"
+                      >
+                        {component.name}
+                      </a>
+                    </SheetClose>
                   ))}
                 </div>
                 <Separator />
